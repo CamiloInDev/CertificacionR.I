@@ -137,7 +137,7 @@ export default function Conozcanos() {
                 <strong>13-OCP-005</strong> bajo la norma ISO/IEC 17024:2012.
               </p>
               <a
-                href="/static/brochures/13-OCP-005-Vig-ONAC.pdf"
+                href="/static/brochures/13-OCP-005-Vig-ONAC-2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-primary bg-secondary px-5 py-2.5 rounded-lg hover:bg-secondary-light transition-colors"
