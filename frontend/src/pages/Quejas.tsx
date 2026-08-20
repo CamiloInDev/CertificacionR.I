@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import axios from 'axios'
 import client from '../api/client'
+
+const NOMBRE_PATTERN = "[A-Za-zÀ-ÿ\\s'.-]+"
+const CC_PATTERN = '[0-9]{4,15}-?[0-9Kk]?'
+const TELEFONO_PATTERN = '[0-9+\\-\\s]{7,20}'
 
 interface FormData {
   tipo: string
@@ -45,13 +50,23 @@ export default function Quejas() {
         tipo: form.tipo as 'queja' | 'apelacion',
         radicacion: form.radicacion,
         nombre: form.nombre,
+        cc: form.cc,
         email: form.email,
         telefono: form.telefono,
+        direccion: form.direccion,
+        relacionado: form.relacionado,
+        otroRelacionado: form.otroRelacionado,
         descripcion: form.descripcion,
       })
       setSent(true)
-    } catch {
-      setError('Error al enviar. Intente nuevamente.')
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.status === 422) {
+        const detail = err.response.data?.detail
+        const firstMsg = Array.isArray(detail) ? detail[0]?.msg : undefined
+        setError(firstMsg || 'Revisa los datos ingresados e intenta nuevamente.')
+      } else {
+        setError('Error al enviar. Intente nuevamente.')
+      }
     } finally {
       setSending(false)
     }
@@ -88,6 +103,7 @@ export default function Quejas() {
             <label className="block text-sm font-medium text-gray-700 mb-1">Código único de radicación</label>
             <input
               type="text"
+              maxLength={50}
               value={form.radicacion}
               onChange={(e) => update('radicacion', e.target.value)}
               className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
@@ -114,6 +130,10 @@ export default function Quejas() {
               <input
                 required
                 type="text"
+                minLength={2}
+                maxLength={100}
+                pattern={NOMBRE_PATTERN}
+                title="Solo letras y espacios"
                 value={form.nombre}
                 onChange={(e) => update('nombre', e.target.value)}
                 className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
@@ -124,6 +144,10 @@ export default function Quejas() {
               <input
                 required
                 type="text"
+                inputMode="numeric"
+                maxLength={20}
+                pattern={CC_PATTERN}
+                title="Solo números (puede incluir el dígito de verificación)"
                 value={form.cc}
                 onChange={(e) => update('cc', e.target.value)}
                 className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
@@ -147,6 +171,11 @@ export default function Quejas() {
               <input
                 required
                 type="tel"
+                inputMode="tel"
+                minLength={7}
+                maxLength={20}
+                pattern={TELEFONO_PATTERN}
+                title="Solo números (7 a 20 dígitos)"
                 value={form.telefono}
                 onChange={(e) => update('telefono', e.target.value)}
                 className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
@@ -159,6 +188,7 @@ export default function Quejas() {
             <input
               required
               type="text"
+              maxLength={200}
               value={form.direccion}
               onChange={(e) => update('direccion', e.target.value)}
               className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
@@ -181,9 +211,11 @@ export default function Quejas() {
 
           {form.relacionado === 'otros' && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Indique cual</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Indique cual *</label>
               <input
+                required
                 type="text"
+                maxLength={200}
                 value={form.otroRelacionado}
                 onChange={(e) => update('otroRelacionado', e.target.value)}
                 className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary"
@@ -196,10 +228,15 @@ export default function Quejas() {
             <textarea
               required
               rows={6}
+              minLength={20}
+              maxLength={5000}
               value={form.descripcion}
               onChange={(e) => update('descripcion', e.target.value)}
               className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-secondary resize-y"
             />
+            <p className="text-xs text-gray-500 mt-1">
+              {form.descripcion.length}/5000 caracteres (mínimo 20)
+            </p>
           </div>
 
           {error && <p className="text-red-600 text-sm">{error}</p>}

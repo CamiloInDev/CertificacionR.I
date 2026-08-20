@@ -51,13 +51,18 @@ def send_complaint_email(form: ComplaintForm) -> None:
     msg["From"] = settings.email_from
     msg["To"] = settings.email_to
 
+    relacionado_label = form.otroRelacionado if form.relacionado == "otros" else form.relacionado
+
     body = f"""
     <p>
     Tipo: {_esc(tipo_label)}<br>
     Radicación: {_esc(form.radicacion)}<br>
     Nombre: {_esc(form.nombre)}<br>
+    C.C./NIT: {_esc(form.cc)}<br>
     Email: {_esc(form.email)}<br>
-    Teléfono: {_esc(form.telefono)}
+    Teléfono: {_esc(form.telefono)}<br>
+    Dirección: {_esc(form.direccion)}<br>
+    Relacionado con: {_esc(relacionado_label)}
     </p>
     <p>
     Descripción:<br>
