@@ -10,41 +10,69 @@ export default function Politicas() {
       <section className="max-w-4xl mx-auto px-4 py-12">
         <div className="bg-white rounded-lg shadow-md border border-gray-100 p-8 md:p-10">
           <h2 className="text-2xl font-bold text-primary mb-6 safety-stripe">
-            Autorización Tratamiento de Datos Personales
+            Política de Habeas Data y Tratamiento de Datos Personales
           </h2>
 
           <div className="text-gray-700 space-y-5 leading-relaxed mt-8">
             <p>
-              Los datos personales aquí recolectados serán recolectados, almacenados, procesados, usados,
-              compilados, transmitidos, transferidos, actualizados y dispuestos conforme lo establece la Ley
-              1581 de 2012, el Decreto 1377 de 2013, compilado en el capítulo 25 del Decreto 1074 de 2015
-              (Único Reglamentario del Sector Comercio, industria y Turismo).
+              INSTITUTO R.I. S.A.S., identificado con NIT 830.026.824-6, es el responsable del tratamiento de
+              los datos personales que recolecta, en cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de
+              2013, compilado en el Capítulo 25 del Decreto 1074 de 2015 (Único Reglamentario del Sector
+              Comercio, Industria y Turismo).
             </p>
 
             <p>
-              La sociedad INSTITUTO RI SAS. como responsable del tratamiento de los datos personales aquí
-              consignados, en cumplimiento de la Ley 1581 de 2012 y del Decreto 1377 de 2013, informa al
-              titular de los datos personales que le asisten los siguientes derechos: acceder a sus datos
-              personales; conocer, actualizar y rectificar sus datos personales; solicitar prueba de la
-              autorización otorgada; revocar la autorización y/o solicitar la supresión del dato y en general
-              todos los derechos consignados en el artículo 8 de la Ley 1581 de 2012.
+              Esta política aplica a todas las bases de datos, físicas o digitales, que contengan datos de
+              colaboradores, candidatos, clientes, aspirantes a procesos de certificación o inspección,
+              proveedores, contratistas y visitantes de la página web y de las instalaciones de INSTITUTO RI.
+            </p>
+
+            <div>
+              <h3 className="font-bold text-primary mb-2">Finalidades del tratamiento</h3>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Realizar los procesos de certificación e inspección y prestar los servicios contratados.</li>
+                <li>Atender al cliente, confirmar órdenes de servicio, facturar y gestionar los pagos.</li>
+                <li>Validar la información suministrada y verificar la identidad del titular.</li>
+                <li>Enviar información comercial sobre servicios, eventos y evaluaciones de calidad.</li>
+                <li>Atender peticiones, quejas y reclamos, y apoyar la mejora continua del Sistema Integrado de Gestión.</li>
+                <li>Cumplir obligaciones contractuales, legales, contables y tributarias.</li>
+              </ul>
+            </div>
+
+            <p>
+              El tratamiento se realiza con autorización previa, expresa e informada del titular. Los datos
+              sensibles, como información de salud o datos biométricos, solo se tratan con autorización expresa
+              y escrita, y su suministro es facultativo.
+            </p>
+
+            <div>
+              <h3 className="font-bold text-primary mb-2">Derechos del titular</h3>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>Conocer, actualizar y rectificar sus datos personales.</li>
+                <li>Solicitar prueba de la autorización otorgada.</li>
+                <li>Ser informado sobre el uso que se ha dado a sus datos.</li>
+                <li>Revocar la autorización y/o solicitar la supresión de sus datos.</li>
+                <li>Acceder en forma gratuita a sus datos personales.</li>
+                <li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+              </ul>
+            </div>
+
+            <p>
+              Para ejercer estos derechos, el titular, su representante o causahabiente puede escribir a
+              calidad@grupori.com indicando su nombre, documento de identidad, la descripción de la solicitud y
+              los soportes correspondientes. Las consultas se atienden dentro de los diez (10) días hábiles
+              siguientes a su recibo y los reclamos dentro de los quince (15) días hábiles.
             </p>
 
             <p>
-              Me ha sido informado (a) la finalidad de la recolección de los datos personales, la cual
-              consiste en: validar la información suministrada, tratamiento y protección de mis datos. El
-              INSTITUTO RI SAS. garantizará la confidencialidad, libertad, seguridad, veracidad, transparencia,
-              acceso y circulación restringida de mis datos y se reservará el derecho de modificar su Política
-              de Tratamiento de Datos Personales en cualquier momento. Cualquier cambio será informado y
-              publicado oportunamente en la página web del INSTITUTO RI SAS.
+              INSTITUTO RI aplica medidas técnicas, administrativas y físicas para proteger la información y
+              guarda confidencialidad sobre los datos personales, incluso después de finalizada la relación con
+              el titular. Cualquier cambio sustancial a esta política será comunicado oportunamente.
             </p>
 
             <p>
-              Estos derechos derivados de la protección de datos los puedo ejercer a través de los canales
-              dispuestos por el INSTITUTO RI SAS según lo establecido para ello por la Política de Tratamiento
-              de datos personales disponibles en la página web https://grupori.com/ a la dirección: Calle 85
-              #24-39, en la ciudad de Bogotá, Teléfonos: 320 4899312 · 314 2564158 · 310 3948538, correo
-              electrónico: calidad@grupori.com.
+              Canales de atención: Calle 85 # 24-39, Bogotá D.C. Teléfonos: 320 4899312 · 314 2564158 · 310
+              3948538. Correo electrónico: calidad@grupori.com.
             </p>
           </div>
         </div>
