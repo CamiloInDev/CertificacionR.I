@@ -47,3 +47,35 @@ h1, h2, h3, h4 {
   left: 50%;
   transform: translateX(-50%);
 }
+
+/* Hero en pantallas de poca altura (laptops 768px, celulares horizontales) */
+@media (max-height: 760px) {
+  .hero h1 {
+    font-size: 2.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero p {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-height: 520px) {
+  .hero h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+  .hero p {
+    margin-bottom: 1rem;
+  }
+  .hero-inner {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  .hero-inner .mb-6 {
+    margin-bottom: 0.75rem;
+  }
+  .hero-inner .mt-10 {
+    margin-top: 1rem;
+  }
+}

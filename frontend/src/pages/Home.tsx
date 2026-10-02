@@ -19,20 +19,21 @@ function RotatingPhrase() {
     return () => clearInterval(id)
   }, [])
 
+  // Todas las frases ocupan la misma celda: la altura la fija la más larga y ninguna se corta al partirse en dos líneas
   return (
-    <span className="relative block h-[1.3em] overflow-hidden">
-      <AnimatePresence mode="wait">
+    <span className="grid">
+      {heroPhrases.map((phrase, i) => (
         <motion.span
-          key={heroPhrases[index]}
-          className="absolute inset-0 text-secondary"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -18 }}
+          key={phrase}
+          className="[grid-area:1/1] text-secondary"
+          initial={false}
+          animate={{ opacity: i === index ? 1 : 0, y: i === index ? 0 : 18 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
+          aria-hidden={i !== index}
         >
-          {heroPhrases[index]}
+          {phrase}
         </motion.span>
-      </AnimatePresence>
+      ))}
     </span>
   )
 }
@@ -133,7 +134,7 @@ export default function Home() {
   return (
     <div>
       {/* Hero Carousel */}
-      <section className="relative bg-dark-bg text-white overflow-hidden">
+      <section className="hero relative bg-dark-bg text-white overflow-hidden min-h-[calc(100svh-65px)] flex items-center">
         <div className="absolute inset-0">
           <AnimatePresence mode="wait">
             <motion.div
@@ -158,7 +159,7 @@ export default function Home() {
           </AnimatePresence>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 py-28 md:py-40">
+        <div className="hero-inner relative w-full max-w-7xl mx-auto px-4 py-12 md:py-16">
           <AnimatePresence mode="wait">
             <motion.div
               key={`c-${slide}`}
