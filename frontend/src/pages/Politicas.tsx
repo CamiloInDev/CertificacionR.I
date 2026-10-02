@@ -43,10 +43,38 @@ export default function Politicas() {
               Estos derechos derivados de la protección de datos los puedo ejercer a través de los canales
               dispuestos por el INSTITUTO RI SAS según lo establecido para ello por la Política de Tratamiento
               de datos personales disponibles en la página web https://grupori.com/ a la dirección: Calle 85
-              #24-39, en la ciudad de Bogotá, Teléfono: +57 6358147 / 316 5254814.
+              #24-39, en la ciudad de Bogotá, Teléfonos: 320 4899312 · 314 2564158 · 310 3948538, correo
+              electrónico: calidad@grupori.com.
             </p>
           </div>
         </div>
+
+        <a
+          href="/static/brochures/PE-PO-017-Politica-Habeas-Data-V2.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-8 bg-white rounded-lg shadow-md border border-gray-100 p-6 hover:shadow-xl hover:border-secondary transition-all flex items-center gap-4"
+        >
+          <svg viewBox="0 0 24 24" className="w-12 h-12 shrink-0" aria-hidden="true">
+            <path fill="#e2574c" d="M6 2a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6H6z" />
+            <path fill="#f2a19a" d="M14 2v6h6z" />
+            <text x="12" y="17.5" textAnchor="middle" fontSize="6.5" fontWeight="700" fill="#fff">
+              PDF
+            </text>
+          </svg>
+          <div className="flex-1 min-w-0">
+            <p className="font-bold text-primary leading-snug">
+              Política de Habeas Data y Tratamiento de Datos Personales
+            </p>
+            <p className="text-xs text-gray-500 mt-1">PE-PO-017 · Versión 2 · 04/08/2026</p>
+          </div>
+          <span className="hidden sm:inline-flex items-center gap-2 bg-secondary text-primary font-bold px-5 py-2 rounded group-hover:bg-secondary-light transition-colors text-sm shrink-0">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" />
+            </svg>
+            Descargar
+          </span>
+        </a>
       </section>
 
     </div>
