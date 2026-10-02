@@ -83,6 +83,29 @@ const equipos: Equipo[] = [
 
 const baseImg = '/static/images/equipos'
 
+const documentosOin = [
+  { numeral: '4.1.5', titulo: 'Compromiso de la Alta Dirección', archivo: 'OIN-4.1.5-Compromiso-Alta-Direccion.pdf' },
+  { numeral: '4.1.5', titulo: 'Política de Imparcialidad e Independencia', archivo: 'OIN-4.1.5-Politica-Imparcialidad-Independencia.pdf' },
+  { numeral: '4.2.1', titulo: 'Política de Confidencialidad', archivo: 'OIN-4.2.1-Politica-Confidencialidad.pdf' },
+  { numeral: '8.2.1', titulo: 'Política y Objetivos del OIN', archivo: 'OIN-8.2.1-Politica-Objetivos-OIN.pdf' },
+  { numeral: '8.2.3', titulo: 'Política del Desempeño del Sistema de Gestión', archivo: 'OIN-8.2.3-Politica-Desempeno-Sistema-Gestion.pdf' },
+]
+
+function PdfIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-10 h-10 shrink-0" aria-hidden="true">
+      <path
+        fill="#e2574c"
+        d="M6 2a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6H6z"
+      />
+      <path fill="#f2a19a" d="M14 2v6h6z" />
+      <text x="12" y="17.5" textAnchor="middle" fontSize="6.5" fontWeight="700" fill="#fff">
+        PDF
+      </text>
+    </svg>
+  )
+}
+
 export default function Equipos1() {
   return (
     <div>
@@ -162,6 +185,46 @@ export default function Equipos1() {
             >
               Descargar Procedimiento
             </a>
+          </div>
+        </div>
+
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold text-primary safety-stripe">Políticas del Organismo de Inspección</h2>
+          <p className="text-gray-600 mt-6 mb-6 leading-relaxed text-sm max-w-3xl">
+            Compromisos y políticas que rigen la prestación del servicio de inspección de RI Certificación e
+            Inspección, conforme a la norma ISO/IEC 17020.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {documentosOin.map((doc, i) => (
+              <motion.a
+                key={doc.archivo}
+                href={`/static/brochures/${doc.archivo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.3, delay: i * 0.06 }}
+                className="group bg-white rounded-lg shadow-md border border-gray-100 p-5 hover:shadow-xl hover:border-secondary transition-all flex items-center gap-4"
+              >
+                <PdfIcon />
+                <div className="flex-1 min-w-0">
+                  <span className="inline-block bg-primary text-white text-[11px] font-bold px-2 py-0.5 rounded mb-1.5">
+                    Numeral {doc.numeral}
+                  </span>
+                  <p className="font-bold text-sm text-primary leading-snug">{doc.titulo}</p>
+                </div>
+                <svg
+                  className="w-5 h-5 text-gray-400 group-hover:text-primary transition-colors shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14" />
+                </svg>
+              </motion.a>
+            ))}
           </div>
         </div>
 
