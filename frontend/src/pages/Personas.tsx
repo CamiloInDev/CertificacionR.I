@@ -161,6 +161,55 @@ const policies: Policy[] = [
     ),
   },
   {
+    id: 'declaracion-imparcialidad',
+    label: 'Declaración de Imparcialidad',
+    code: 'CP-PO-009',
+    version: 'Versión 02 21/mar/2023',
+    content: (
+      <>
+        <p>
+          <strong>R.I. Certificación</strong>, reconoce la importancia de la Imparcialidad en la
+          realización de todas sus actividades de certificación de personas para izaje mecánico de
+          cargas, maquinaria amarilla y conductores de vehículos livianos. Se identifica y gestiona
+          los riesgos a la imparcialidad y se asegura la objetividad e imparcialidad en la toma de
+          decisión.
+        </p>
+        <p>
+          <strong>R.I. Certificación</strong>, no restringe el acceso a la certificación por
+          razones financieras u otras condiciones limitantes indebidas. La solicitud de la
+          evaluación de la conformidad está disponible a todos los solicitantes a través de la
+          página www.ricertificacion.com, por medio escrito o a través de una orden de servicio de
+          la empresa en donde labora.
+        </p>
+        <p>
+          <strong>R.I. Certificación</strong>, garantiza que todo el personal interno y externo que
+          puedan tener influencia en el proceso de certificación desempeña sus actividades con
+          imparcialidad, confidencialidad y seguridad de la información. Continuamente analiza,
+          documenta y minimiza o elimina los conflictos de interés potenciales que surjan de las
+          actividades de certificación, de las relaciones con los organismos relacionados, de sus
+          relaciones, o de las relaciones de su personal.
+        </p>
+        <p>
+          En los casos que se identifique potencial conflicto de interés se establecen acciones
+          para evitar la materialización del conflicto.
+        </p>
+        <p className="text-right">
+          <strong>Maria Claudia Giraldo</strong>
+          <br />
+          Director Ejecutivo
+        </p>
+        <a
+          href="/static/brochures/CP-PO-009-Declaracion-Imparcialidad-V02.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 bg-secondary text-primary font-bold px-5 py-2 rounded hover:bg-secondary-light transition-colors text-sm"
+        >
+          Descargar declaración firmada (PDF)
+        </a>
+      </>
+    ),
+  },
+  {
     id: 'confidencialidad',
     label: 'Confidencialidad',
     code: 'CP-PO-002',
