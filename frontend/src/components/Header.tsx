@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { ACREDITACION_INSPECCION_ACTIVA } from '../config/acreditacion'
 
 const links = [
   { to: '/', label: 'Inicio' },
@@ -77,6 +78,7 @@ export default function Header() {
                       <span className="text-primary font-bold">Certificados de Personas</span>
                       <span className="block text-gray-500 font-normal text-xs mt-0.5">Consulta de certificados de personas</span>
                     </Link>
+                    {ACREDITACION_INSPECCION_ACTIVA && (<>
                     <div className="mx-3 my-1 border-t border-gray-100" />
                     <Link
                       to="/consulta-certificados/inspecciones"
@@ -90,6 +92,7 @@ export default function Header() {
                       <span className="text-primary font-bold">Certificados de Inspección</span>
                       <span className="block text-gray-500 font-normal text-xs mt-0.5">Consulta de certificados de inspección de equipos</span>
                     </Link>
+                    </>)}
                   </div>
                 )}
               </div>
@@ -143,6 +146,7 @@ export default function Header() {
             >
               Certificados de Personas
             </Link>
+            {ACREDITACION_INSPECCION_ACTIVA && (
             <Link
               to="/consulta-certificados/inspecciones"
               className={`block px-3 py-2 rounded text-sm font-semibold border ${
@@ -154,6 +158,7 @@ export default function Header() {
             >
               Certificados de Inspección
             </Link>
+            )}
           </div>
         </div>
       )}

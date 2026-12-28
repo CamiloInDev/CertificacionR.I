@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 
+import { ACREDITACION_INSPECCION_ACTIVA } from '../config/acreditacion'
+
 const fadeUp = {
   initial: { opacity: 0, y: 40 },
   whileInView: { opacity: 1, y: 0 },
@@ -121,7 +123,7 @@ export default function Conozcanos() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8 mt-12">
+          <div className={ACREDITACION_INSPECCION_ACTIVA ? 'grid md:grid-cols-2 gap-8 mt-12' : 'grid gap-8 mt-12 max-w-xl'}>
             <motion.div
               {...fadeUp}
               className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 hover:shadow-lg transition-shadow"
@@ -149,6 +151,7 @@ export default function Conozcanos() {
               </a>
             </motion.div>
 
+            {ACREDITACION_INSPECCION_ACTIVA && (
             <motion.div
               {...fadeUp}
               className="bg-white rounded-xl shadow-sm border border-gray-200 p-8 hover:shadow-lg transition-shadow"
@@ -175,6 +178,7 @@ export default function Conozcanos() {
                 Descargar Certificado ONAC
               </a>
             </motion.div>
+            )}
           </div>
         </div>
       </section>

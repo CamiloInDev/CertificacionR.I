@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { ACREDITACION_INSPECCION_ACTIVA } from './config/acreditacion'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Personas from './pages/Personas'
@@ -23,7 +24,7 @@ export default function App() {
           <Route path="/politicas" element={<Politicas />} />
           <Route path="/quejas" element={<Quejas />} />
           <Route path="/consulta-certificados/personas" element={<ConsultaCertificadosPersonas />} />
-          <Route path="/consulta-certificados/inspecciones" element={<ConsultaCertificadosInspecciones />} />
+          <Route path="/consulta-certificados/inspecciones" element={ACREDITACION_INSPECCION_ACTIVA ? <ConsultaCertificadosInspecciones /> : <Navigate to="/equipos1" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>

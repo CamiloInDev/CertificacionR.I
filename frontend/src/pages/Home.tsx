@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ACREDITACION_INSPECCION_ACTIVA } from '../config/acreditacion'
 
 const fadeUp = {
   initial: { opacity: 0, y: 40 },
@@ -262,7 +263,7 @@ export default function Home() {
             {[
               { img: '1.png', title: 'Certificación de Personas', desc: 'Evaluación de competencia del factor humano para el desempeño seguro de sus funciones en izaje de cargas.', to: '/personas' },
               { img: '3.png', title: 'Inspección de Equipos', desc: 'Inspección estructural y operacional de equipos de izaje, elevación de personas, movimiento de tierra y accesorios.', to: '/equipos1' },
-              { img: '2.png', title: 'Acreditaciones ONAC', desc: 'Acreditaciones vigentes emitidas por el Organismo Nacional de Acreditación de Colombia bajo normas ISO/IEC.', to: '/conozcanos' },
+              { img: '2.png', title: 'Acreditaciones ONAC', desc: `Acreditaciones ${ACREDITACION_INSPECCION_ACTIVA ? 'vigentes ' : ''}emitidas por el Organismo Nacional de Acreditación de Colombia bajo normas ISO/IEC.`, to: '/conozcanos' },
             ].map((col, i) => (
               <motion.div
                 key={col.title}

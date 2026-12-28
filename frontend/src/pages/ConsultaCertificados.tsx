@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { ACREDITACION_INSPECCION_ACTIVA } from '../config/acreditacion'
 
-const portales = [
+const todosLosPortales = [
   {
     id: 'personas',
     titulo: 'Certificación de Personas',
@@ -15,6 +16,9 @@ const portales = [
     url: 'https://intranet.ricertificacion.com/_ModulosInspeccion/CertificadoWeEquipos.aspx',
   },
 ]
+
+// La consulta de inspección se oculta mientras la acreditación 19-OIN-095 esté suspendida.
+const portales = todosLosPortales.filter((p) => p.id !== 'inspeccion' || ACREDITACION_INSPECCION_ACTIVA)
 
 export default function ConsultaCertificados() {
   const [errores, setErrores] = useState<Record<string, boolean>>({})

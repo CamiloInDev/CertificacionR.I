@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { ACREDITACION_INSPECCION_ACTIVA } from '../config/acreditacion'
 
 interface EquipoImg {
   src: string
@@ -116,6 +117,36 @@ export default function Equipos1() {
             Servicio de inspección estructural y operacional de equipos de izaje de carga, elevación de personas,
             maquinaria de movimiento de tierra, manejo de materiales y accesorios de izaje de carga.
           </p>
+
+          {/* Aviso de suspensión de la acreditación ONAC 19-OIN-095 (pedido de Calidad, 28-dic-2026) */}
+          {!ACREDITACION_INSPECCION_ACTIVA && (
+          <div
+            role="note"
+            aria-labelledby="aviso-onac-titulo"
+            className="mt-8 max-w-4xl bg-white text-gray-700 rounded-xl border-l-4 border-secondary shadow-lg p-6 md:p-8"
+          >
+            <h2 id="aviso-onac-titulo" className="text-lg md:text-xl font-bold text-primary">
+              Información sobre nuestra acreditación ONAC
+            </h2>
+            <p className="mt-4 leading-relaxed">
+              RI CERTIFICACIÓN E INSPECCIÓN S.A.S. informa que su acreditación ONAC 19-OIN-095 ISO/IEC 17020:2012 se
+              encuentra temporalmente suspendida en todo su alcance desde el 28 diciembre 2026, debido a la
+              presentación fuera de plazo de un plan de acciones correctivas del seguimiento 2026.
+            </p>
+            <p className="mt-3 leading-relaxed">
+              Durante este periodo no prestaremos servicios de inspección bajo la condición de acreditado en todos los
+              alcances. Ya solicitamos a ONAC una evaluación extraordinaria y avanzamos en las acciones para buscar el
+              levantamiento de la suspensión.
+            </p>
+            <p className="mt-3 leading-relaxed">
+              Agradecemos la confianza de nuestros clientes. Contacto:{' '}
+              <a href="mailto:calidad@grupori.com" className="font-semibold text-primary underline">
+                calidad@grupori.com
+              </a>
+            </p>
+            <p className="mt-3 text-sm text-gray-500">28 Diciembre 2026</p>
+          </div>
+          )}
         </div>
       </section>
 
@@ -228,6 +259,7 @@ export default function Equipos1() {
           </div>
         </div>
 
+        {ACREDITACION_INSPECCION_ACTIVA && (
         <div className="mt-12 pt-8 border-t border-gray-200 text-center">
           <Link
             to="/consulta-certificados/inspecciones"
@@ -239,6 +271,7 @@ export default function Equipos1() {
             </svg>
           </Link>
         </div>
+        )}
       </section>
     </div>
   )
